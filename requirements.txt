@@ -1,0 +1,32 @@
+# =============================================================================
+# LLM-FEM-Toolkit Dependencies
+# =============================================================================
+
+# Core mesh processing
+meshio>=5.3.4
+numpy>=1.21.0
+
+# Machine Learning and NLP
+torch>=1.13.0
+transformers>=4.21.0
+sentence-transformers>=2.2.0
+
+# Optional: OpenAI integration
+openai>=0.27.0
+
+# Scientific computing
+scipy>=1.8.0
+
+# Utilities
+pathlib2>=2.3.7
+tqdm>=4.64.0
+
+# Development and testing
+pytest>=7.0.0
+pytest-cov>=3.0.0
+
+# Documentation
+markdown>=3.4.0
+
+# Note: FrontISTR should be installed separately
+# See setup/frontistr_install.md for installation guide

@@ -1,0 +1,120 @@
+# =============================================================================
+# LLM-FEM-Toolkit .gitignore
+# =============================================================================
+
+# 대용량 결과 파일 및 데이터
+results/
+data/*.nas
+data/*.stl
+data/*.msh
+data/*.pvtu
+data/*.vtu
+data/*.cnt
+data/*.res.*
+data/*.log
+data/FSTR.*
+data/hecmw_*
+data/*_fistr.msh
+data/*_extra*
+
+# 하지만 샘플 데이터는 포함 (작은 파일만)
+!data/samples/
+!data/README.md
+
+# Python 관련
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# 가상환경
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.env
+.venv
+
+# 개발 도구
+.coverage
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# IDE 및 에디터
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-*
+
+# 운영체제
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Thumbs.db:encryptable
+
+# 로그 파일
+*.log
+logs/
+mesh_conversion.log
+
+# 임시 파일
+tmp/
+temp/
+.tmp/
+
+# 모델 캐시 (Hugging Face)
+.cache/
+transformers_cache/
+
+# 테스트 결과
+test_results/
+.pytest_cache/
+
+# 문서 빌드
+docs/_build/
+site/
+
+# FrontISTR 관련 출력
+*.sta
+*.msg
+*.dbg.*
+*.psf.*
+fistr_*
+
+# 메시 변환 관련 임시 파일
+*_converted.msh
+*_analyzed.*
+*_vis_*
