@@ -17,9 +17,6 @@ from core.llm import LLMProcessor
 
 def main():
     """메인 실행 함수"""
-    print("🤖 LLM 기반 자연어 메시 변환기 (v2.0)")
-    print("=" * 60)
-    
     try:
         processor = LLMProcessor()
         
@@ -52,7 +49,7 @@ def main():
                     result = processor.process_command(user_input)
                     print(f"\n🤖 {result}\n")
                     
-                except KeyboardInterrupt:
+                except (KeyboardInterrupt, EOFError):
                     print("\n👋 안녕히 계세요!")
                     break
                 except Exception as e:

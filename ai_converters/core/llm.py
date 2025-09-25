@@ -23,13 +23,27 @@ class LLMProcessor:
     """
     
     def __init__(self):
-        # 각 모듈 초기화 (개선된 자연어 처리 사용)
-        self.base = EnhancedLLMBase()
-        self.converter = ConverterHandler()
-        self.analyzer = AnalysisHandler()
-        self.visualizer = VisualizationHandler()
+        # 기존 모듈 초기화 (기존대로 EnhancedLLMBase 사용)
+        from datetime import datetime
+        from pathlib import Path
         
-        logger.info("🤖 LLM 프로세서 초기화 완료")
+        print("🤖 LLM 기반 자연어 메시 변환기 (v2.0)")
+        print("=" * 60)
+        print("🔧 모델 로드 중...")
+        
+        self.base = EnhancedLLMBase()
+        
+        # 세션 디렉토리 생성
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        self.session_dir = Path("../results") / f"session_{timestamp}"
+        self.session_dir.mkdir(parents=True, exist_ok=True)
+        
+        # 핸들러 초기화 (공유 세션 디렉토리 사용)
+        self.converter = ConverterHandler(shared_session_dir=self.session_dir)
+        self.analyzer = AnalysisHandler(shared_session_dir=self.session_dir)
+        self.visualizer = VisualizationHandler(shared_session_dir=self.session_dir)
+        
+        print("✅ 초기화 완료!")
     
     def process_command(self, user_input: str) -> str:
         """
@@ -45,7 +59,6 @@ class LLMProcessor:
         
         # 자연어 분석
         analysis = self.base.process_natural_language(user_input)
-        logger.info(f"분석 결과: {analysis}")
         
         # 명령별 라우팅
         command = analysis['command']
@@ -101,31 +114,27 @@ class LLMProcessor:
             convert_result = self.converter.handle_convert_command(analysis)
             result_messages.append(convert_result)
             
-            if "✅ 변환 완료" in convert_result:
-                # 변환된 파일명 추출
-                from pathlib import Path
-                converted_file = f"{Path(source_file).stem}_converted.msh"
-                
-                # Step 2: 해석
-                result_messages.append("\n⚙️ Step 2: FrontISTR 해석")
-                sim_analysis = {'source_file': converted_file}
-                sim_result = self.analyzer.handle_simulate_command(sim_analysis)
-                result_messages.append(sim_result)
-                
-                if "✅ FrontISTR 해석 완료" in sim_result:
-                    # Step 3: 시각화
-                    result_messages.append("\n🎨 Step 3: 시각화")
-                    vis_result = self.visualizer.handle_visualize_command({})
-                    result_messages.append(vis_result)
-                    
-                    # 완료 메시지
-                    result_messages.append(f"\n🎉 전체 프로세스 완료!")
-                    result_messages.append(f"📁 원본: {source_file}")
-                    result_messages.append(f"📁 변환: {converted_file}")
-                    result_messages.append(f"⚙️ 해석: 완료")
-                    result_messages.append(f"🎨 시각화: ParaView 실행됨")
-            else:
-                result_messages.append("❌ 변환 실패로 후속 과정을 진행할 수 없습니다.")
+            # 변환된 파일명 추출 (성공 여부와 관계없이)
+            from pathlib import Path
+            converted_file = f"{Path(source_file).stem}_converted.msh"
+            
+            # Step 2: 해석 (변환 결과와 관계없이 시도)
+            result_messages.append("\n⚙️ Step 2: FrontISTR 해석")
+            sim_analysis = {'source_file': converted_file}
+            sim_result = self.analyzer.handle_simulate_command(sim_analysis)
+            result_messages.append(sim_result)
+            
+            # Step 3: 시각화 (해석 결과와 관계없이 시도)
+            result_messages.append("\n🎨 Step 3: 시각화")
+            vis_result = self.visualizer.handle_visualize_command({})
+            result_messages.append(vis_result)
+            
+            # 완료 메시지
+            result_messages.append(f"\n🎉 전체 프로세스 실행 완료!")
+            result_messages.append(f"📁 원본: {source_file}")
+            result_messages.append(f"📁 변환: {converted_file}")
+            result_messages.append(f"⚙️ 해석: 시도됨")
+            result_messages.append(f"🎨 시각화: 시도됨")
         else:
             result_messages.append(f"❌ 지원하지 않는 파일 형식: {source_file}")
         

@@ -34,9 +34,9 @@ class ConverterHandler(EnhancedLLMBase):
     .nas/.stl → .msh 변환 담당
     """
     
-    def __init__(self):
+    def __init__(self, shared_session_dir=None):
         super().__init__()
-        self.mesh_converter = MeshConverter()
+        self.mesh_converter = MeshConverter(shared_session_dir=shared_session_dir)
         logger.info("변환 핸들러 초기화 완료")
     
     def handle_convert_command(self, analysis: Dict) -> str:

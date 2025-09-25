@@ -10,12 +10,11 @@ numpy>=1.21.0
 torch>=1.13.0
 transformers>=4.21.0
 sentence-transformers>=2.2.0
-
-# Optional: OpenAI integration
-openai>=0.27.0
+huggingface_hub>=0.16.0
 
 # Scientific computing
 scipy>=1.8.0
+scikit-learn>=1.1.0
 
 # Utilities
 pathlib2>=2.3.7
